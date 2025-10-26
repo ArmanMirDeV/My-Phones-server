@@ -4,6 +4,7 @@ import './index.css'
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import Main from './Components/Main.jsx';
 import Phones from './Components/Phones.jsx';
+import Phone from './Components/Phone.jsx';
 
 
 const router = createBrowserRouter([
@@ -15,6 +16,11 @@ const router = createBrowserRouter([
         path: "/phones",
         element: <Phones />,
         loader: () => fetch("http://localhost:5000/phones/"),
+      },
+      {
+        path: "/phone/:id",
+        element: <Phone />,
+        loader: ({ params }) => fetch(`http://localhost:5000/phones/${params.id}`),
       },
     ],
   },

@@ -1,9 +1,16 @@
 import React from 'react';
+import { Link, useLoaderData } from 'react-router';
 
 const Phones = () => {
+
+    const phones = useLoaderData();
+
     return (
         <div>
-            <h2> All Phones Are Here </h2>
+            <h2> All Phones Are Here: {phones.length} </h2>
+            {
+                phones.map(phone => <li key={phone.id} ><Link to={`/phone/${phone.id}`} >{ phone.name }</Link></li> )
+            }
         </div>
     );
 };
