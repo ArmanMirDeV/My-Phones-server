@@ -10,11 +10,13 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Main />,
-    children: [{
-      path: "/phones",
-      element: <Phones />
-    }
-    ]
+    children: [
+      {
+        path: "/phones",
+        element: <Phones />,
+        loader: () => fetch("http://localhost:5000/phones/"),
+      },
+    ],
   },
 ]);
 
